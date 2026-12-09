@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="description" content="Sua biblioteca pessoal de ideias, referências e descobertas.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Mindspace — sua biblioteca</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#191b20;--panel2:#22252c;--text:#f4f4f2;--muted:#a4a7b0;--line:#30333b;--accent:#c8f169;--danger:#ff8989}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:25px 20px 16px;position:sticky;top:0;background:#101114ed;backdrop-filter:blur(12px);z-index:3;border-bottom:1px solid var(--line)}
+.brand{font-size:24px;font-weight:750;letter-spacing:-.8px}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+main{max-width:850px;margin:auto;padding:18px 16px 100px}
+.search{width:100%;background:var(--panel);border:1px solid var(--line);padding:14px 15px;border-radius:14px;color:var(--text);font:inherit;outline:none}
+.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.toolbar{display:flex;gap:8px;overflow:auto;padding:14px 0 10px}
+button,.chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 13px;font:inherit;font-size:13px;white-space:nowrap}
+button.primary{background:var(--accent);color:#171a10;border:0;font-weight:700}
+button:active{transform:scale(.98)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}
+h2{font-size:16px;margin:0}.count{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.preview{height:135px;background:var(--panel2);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-size:35px}
+.preview img{width:100%;height:100%;object-fit:cover}.content{padding:12px}
+.cardtitle{font-weight:650;font-size:14px;overflow-wrap:anywhere}.desc{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4;overflow-wrap:anywhere}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.tag{font-size:10px;color:var(--accent);background:#c8f16918;padding:4px 7px;border-radius:99px}
+.actions{display:flex;gap:6px;margin-top:10px}.actions button{font-size:11px;padding:6px 9px}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted);grid-column:1/-1}
+.fab{position:fixed;right:20px;bottom:22px;width:58px;height:58px;border-radius:50%;font-size:27px;background:var(--accent);color:#171a10;border:0;box-shadow:0 8px 30px #0008;z-index:4}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);width:min(92vw,520px);padding:20px;max-height:90vh;overflow:auto}
+dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}
+form{display:grid;gap:12px}label{font-size:12px;color:var(--muted);display:grid;gap:6px}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit}
+textarea{min-height:95px;resize:vertical}.formrow{display:flex;gap:8px}.formrow>*{flex:1}
+.formbuttons{display:flex;justify-content:flex-end;gap:8px;margin-top:5px}
+.notice{font-size:11px;color:var(--muted);line-height:1.5;margin-top:20px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.preview{height:160px}}
+</style>
+</head>
+<body>
+<header><div class="brand">mind<span>space</span></div><div class="sub">Sua mente, organizada do seu jeito.</div></header>
+<main>
+<input id="search" class="search" type="search" placeholder="Buscar ideias, assuntos, etiquetas...">
+<div class="toolbar" id="filters">
+<button class="primary" data-filter="Tudo">Tudo</button><button data-filter="Arte">Arte</button><button data-filter="Estudos">Estudos</button><button data-filter="Inspiração">Inspiração</button><button data-filter="Projetos">Projetos</button><button data-filter="Favoritos">★ Favoritos</button>
+</div>
+<div class="sectionhead"><h2 id="heading">Sua biblioteca</h2><span class="count" id="count">0 itens</span></div>
+<div class="grid" id="grid"></div>
+<div class="notice">Seus dados ficam armazenados neste navegador, neste aparelho. Limpar os dados do navegador pode apagar sua biblioteca. Exporte um backup regularmente.</div>
+</main>
+<button class="fab" id="add" aria-label="Adicionar item">＋</button>
+<dialog id="editor">
+<form id="itemForm">
+<h2 id="formTitle">Adicionar à biblioteca</h2>
+<input type="hidden" id="itemId">
+<label>Título<input id="title" maxlength="100" required placeholder="Ex.: Ideia para uma pintura"></label>
+<label>Tipo<select id="type"><option>Nota</option><option>Link</option><option>Imagem</option><option>Vídeo</option><option>PDF / arquivo</option></select></label>
+<label>Link ou endereço (opcional)<input id="url" type="url" placeholder="https://..."></label>
+<label>Descrição / conteúdo<textarea id="description" placeholder="Escreva sua ideia ou observação..."></textarea></label>
+<label>Categoria<select id="category"><option>Inspiração</option><option>Arte</option><option>Estudos</option><option>Projetos</option><option>Outros</option></select></label>
+<label>Etiquetas (separe por vírgulas)<input id="tags" placeholder="surrealismo, cores, desenho"></label>
+<label>Imagem (opcional)<input id="image" type="file" accept="image/*"></label>
+<div class="formbuttons"><button type="button" id="cancel">Cancelar</button><button class="primary" type="submit">Salvar</button></div>
+</form>
+</dialog>
+<footer>Mindspace • biblioteca pessoal offline</footer>
+<script>
+const DB='mindspace-items-v1';
+let items=JSON.parse(localStorage.getItem(DB)||'[]'), filter='Tudo';
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(DB,JSON.stringify(items));render()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const q=$('search').value.toLowerCase().trim();
+ const shown=items.filter(x=>(filter==='Tudo'||(filter==='Favoritos'?x.favorite:x.category===filter)) &&
+ [x.title,x.description,x.category,(x.tags||[]).join(' '),x.type].join(' ').toLowerCase().includes(q));
+ $('count').textContent=`${shown.length} ${shown.length===1?'item':'itens'}`;
+ $('heading').textContent=filter==='Tudo'?'Sua biblioteca':filter;
+ $('grid').innerHTML=shown.length?shown.map(x=>`<article class="card">
+ <div class="preview">${x.image?`<img src="${x.image}" alt="">`:({'Nota':'✎','Link':'↗','Imagem':'▧','Vídeo':'▶','PDF / arquivo':'▤'}[x.type]||'✧')}</div>
+ <div class="content"><div class="cardtitle">${esc(x.title)}</div><div class="desc">${esc(x.description||x.url||x.type)}</div>
+ <div class="tags"><span class="tag">${esc(x.category)}</span>${(x.tags||[]).slice(0,3).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div>
+ <div class="actions"><button onclick="toggleFav('${x.id}')">${x.favorite?'★ Favorito':'☆ Favoritar'}</button><button onclick="editItem('${x.id}')">Editar</button><button onclick="deleteItem('${x.id}')">Excluir</button></div>
+ ${x.url?`<div class="actions"><button onclick="openLink('${encodeURIComponent(x.url)}')">Abrir link ↗</button></div>`:''}</div></article>`).join(''):'<div class="empty">Ainda não há itens aqui.<br>Toque no + para guardar sua primeira ideia.</div>';
+}
+function openLink(u){const url=decodeURIComponent(u);if(/^https?:\/\//i.test(url))window.open(url,'_blank','noopener')}
+function toggleFav(id){items=items.map(x=>x.id===id?{...x,favorite:!x.favorite}:x);save()}
+function deleteItem(id){if(confirm('Excluir este item?')){items=items.filter(x=>x.id!==id);save()}}
+function editItem(id){const x=items.find(x=>x.id===id);if(!x)return;fillForm(x);$('editor').showModal()}
+function fillForm(x={}){$('itemId').value=x.id||'';$('title').value=x.title||'';$('type').value=x.type||'Nota';$('url').value=x.url||'';$('description').value=x.description||'';$('category').value=x.category||'Inspiração';$('tags').value=(x.tags||[]).join(', ');$('image').value='';$('formTitle').textContent=x.id?'Editar item':'Adicionar à biblioteca'}
+$('add').onclick=()=>{fillForm();$('editor').showModal()};$('cancel').onclick=()=>$('editor').close();
+$('search').oninput=render;
+$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.filter;[...$('filters').children].forEach(x=>x.classList.toggle('primary',x===b));render()};
+$('itemForm').onsubmit=async e=>{e.preventDefault();const id=$('itemId').value||crypto.randomUUID();const old=items.find(x=>x.id===id);let image=old?.image||'';
+ const file=$('image').files[0];if(file){if(file.size>2*1024*1024){alert('Escolha uma imagem de até 2 MB para manter o aplicativo leve.');return}image=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+ const x={id,title:$('title').value.trim(),type:$('type').value,url:$('url').value.trim(),description:$('description').value.trim(),category:$('category').value,tags:$('tags').value.split(',').map(t=>t.trim()).filter(Boolean),image,favorite:old?.favorite||false,created:old?.created||Date.now()};
+ items=old?items.map(v=>v.id===id?x:v):[x,...items];save();$('editor').close();};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
