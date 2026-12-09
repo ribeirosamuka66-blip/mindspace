@@ -4,103 +4,970 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101114">
-<meta name="description" content="Sua biblioteca pessoal de ideias, referências e descobertas.">
+<meta name="description" content="Sua biblioteca pessoal de ideias, moodboard, referências e descobertas.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Mindspace — sua biblioteca</title>
+<title>Mindspace — biblioteca &amp; moodboard</title>
 <style>
-:root{color-scheme:dark;--bg:#101114;--panel:#191b20;--panel2:#22252c;--text:#f4f4f2;--muted:#a4a7b0;--line:#30333b;--accent:#c8f169;--danger:#ff8989}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:25px 20px 16px;position:sticky;top:0;background:#101114ed;backdrop-filter:blur(12px);z-index:3;border-bottom:1px solid var(--line)}
-.brand{font-size:24px;font-weight:750;letter-spacing:-.8px}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:13px;margin-top:4px}
-main{max-width:850px;margin:auto;padding:18px 16px 100px}
-.search{width:100%;background:var(--panel);border:1px solid var(--line);padding:14px 15px;border-radius:14px;color:var(--text);font:inherit;outline:none}
+:root{
+  color-scheme:dark;
+  --bg:#101114;
+  --panel:#191b20;
+  --panel2:#22252c;
+  --text:#f4f4f2;
+  --muted:#a4a7b0;
+  --line:#30333b;
+  --accent:#c8f169;
+  --accent-dim:#c8f16922;
+  --danger:#ff8989;
+  --yt:#ff4e45;
+  --pin:#e60023;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;-webkit-tap-highlight-color:transparent}
+header{padding:18px 18px 14px;position:sticky;top:0;background:#101114f0;backdrop-filter:blur(14px);z-index:10;border-bottom:1px solid var(--line)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:23px;font-weight:800;letter-spacing:-.8px;display:flex;align-items:center;gap:8px}
+.brand span{color:var(--accent)}
+.badge-v2{font-size:10px;background:var(--accent-dim);color:var(--accent);padding:3px 7px;border-radius:99px;font-weight:700;letter-spacing:0}
+.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.header-actions{display:flex;gap:6px;align-items:center}
+.icon-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:8px 11px;font:inherit;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.icon-btn.active,.icon-btn.primary{background:var(--accent);color:#171a10;border-color:var(--accent);font-weight:700}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#6b7280;display:inline-block}
+.sync-dot.ok{background:#4ade80;box-shadow:0 0 8px #4ade8088}
+.sync-dot.syncing{background:#facc15;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+main{max-width:960px;margin:auto;padding:16px 16px 105px}
+.search-row{display:flex;gap:8px;align-items:center}
+.search{flex:1;background:var(--panel);border:1px solid var(--line);padding:13px 15px;border-radius:14px;color:var(--text);font:inherit;outline:none}
 .search:focus,input:focus,textarea:focus,select:focus{border-color:var(--accent)}
-.toolbar{display:flex;gap:8px;overflow:auto;padding:14px 0 10px}
-button,.chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 13px;font:inherit;font-size:13px;white-space:nowrap}
+
+.nav-tabs{display:flex;gap:8px;margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:12px;overflow-x:auto}
+.nav-tab{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.nav-tab.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+.toolbar{display:flex;gap:7px;overflow:auto;padding:12px 0 6px;scrollbar-width:none}
+.toolbar::-webkit-scrollbar{display:none}
+button,.chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 13px;font:inherit;font-size:12.5px;white-space:nowrap;cursor:pointer}
 button.primary{background:var(--accent);color:#171a10;border:0;font-weight:700}
-button:active{transform:scale(.98)}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}
-h2{font-size:16px;margin:0}.count{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
-.preview{height:135px;background:var(--panel2);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-size:35px}
-.preview img{width:100%;height:100%;object-fit:cover}.content{padding:12px}
-.cardtitle{font-weight:650;font-size:14px;overflow-wrap:anywhere}.desc{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4;overflow-wrap:anywhere}
-.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.tag{font-size:10px;color:var(--accent);background:#c8f16918;padding:4px 7px;border-radius:99px}
-.actions{display:flex;gap:6px;margin-top:10px}.actions button{font-size:11px;padding:6px 9px}
-.empty{border:1px dashed var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted);grid-column:1/-1}
-.fab{position:fixed;right:20px;bottom:22px;width:58px;height:58px;border-radius:50%;font-size:27px;background:var(--accent);color:#171a10;border:0;box-shadow:0 8px 30px #0008;z-index:4}
-dialog{border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);width:min(92vw,520px);padding:20px;max-height:90vh;overflow:auto}
-dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}
-form{display:grid;gap:12px}label{font-size:12px;color:var(--muted);display:grid;gap:6px}
-input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit}
-textarea{min-height:95px;resize:vertical}.formrow{display:flex;gap:8px}.formrow>*{flex:1}
-.formbuttons{display:flex;justify-content:flex-end;gap:8px;margin-top:5px}
-.notice{font-size:11px;color:var(--muted);line-height:1.5;margin-top:20px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.preview{height:160px}}
+button:active{transform:scale(.97)}
+
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 12px}
+h2{font-size:16px;margin:0}
+.count{font-size:12px;color:var(--muted)}
+
+/* Standard Grid */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Moodboard Masonry View */
+.grid.moodboard{display:block;column-count:2;column-gap:12px}
+@media(min-width:650px){.grid.moodboard{column-count:3}}
+@media(min-width:880px){.grid.moodboard{column-count:4}}
+.grid.moodboard .card{break-inside:avoid;margin-bottom:12px;display:inline-block;width:100%}
+.grid.moodboard .preview{height:auto;min-height:90px;max-height:360px}
+.grid.moodboard .preview img{height:auto;max-height:360px;object-fit:cover;display:block}
+.grid.moodboard .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Cards & Expandable States */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;transition:border-color .2s,transform .15s}
+.card:hover{border-color:#454954}
+.preview{height:140px;background:var(--panel2);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-size:34px;position:relative;cursor:pointer}
+.preview img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.card:hover .preview img{transform:scale(1.03)}
+.type-pill{position:absolute;top:8px;left:8px;background:#101114cc;backdrop-filter:blur(6px);color:var(--text);font-size:10px;padding:3px 8px;border-radius:99px;border:1px solid #ffffff1a}
+.expand-badge{position:absolute;top:8px;right:8px;background:#101114cc;backdrop-filter:blur(6px);color:var(--accent);font-size:11px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff1a}
+.content{padding:12px}
+.cardtitle{font-weight:700;font-size:14px;overflow-wrap:anywhere;cursor:pointer;line-height:1.35}
+.desc{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45;overflow-wrap:anywhere}
+.desc.clamped{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.expanded{grid-column:1/-1;border-color:var(--accent);box-shadow:0 12px 32px #00000066}
+.grid.moodboard .card.expanded{column-span:all}
+.card.expanded .preview{height:auto;max-height:420px}
+.card.expanded .preview img{max-height:420px;object-fit:contain;background:#0b0c0e}
+.card.expanded .desc{display:block;-webkit-line-clamp:unset;font-size:13.5px;color:var(--text);margin-top:10px;white-space:pre-wrap}
+.expanded-extra{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.card.expanded .expanded-extra{display:block}
+.yt-embed{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:10px;background:#000}
+
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.tag{font-size:10.5px;color:var(--accent);background:#c8f16918;padding:3px 8px;border-radius:99px}
+.actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.actions button{font-size:11px;padding:6px 9px}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:32px 18px;text-align:center;color:var(--muted);grid-column:1/-1;line-height:1.6}
+
+/* Discovery Section (YouTube & Pinterest) */
+.discover-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.discover-sources{display:flex;gap:8px;margin-bottom:12px}
+.src-btn{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px}
+.src-btn.yt.active{background:#ff4e4522;border-color:var(--yt);color:#ff8a84}
+.src-btn.pin.active{background:#e6002322;border-color:var(--pin);color:#ff758a}
+.topic-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.topic-chip{font-size:11.5px;padding:6px 11px;background:var(--bg);border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.topic-chip:hover{border-color:var(--accent);color:var(--text)}
+.discover-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.d-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.d-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--panel2)}
+.d-card-body{padding:11px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.d-card-title{font-size:13px;font-weight:650;line-height:1.35}
+.d-card-meta{font-size:11px;color:var(--muted)}
+
+/* Floating Action Button */
+.fab{position:fixed;right:20px;bottom:22px;width:58px;height:58px;border-radius:50%;font-size:27px;background:var(--accent);color:#171a10;border:0;box-shadow:0 8px 30px #000a;z-index:9;display:flex;align-items:center;justify-content:center}
+
+/* Modals */
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);width:min(94vw,540px);padding:20px;max-height:90vh;overflow:auto}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+form{display:grid;gap:12px}
+label{font-size:12px;color:var(--muted);display:grid;gap:6px}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);font:inherit}
+textarea{min-height:85px;resize:vertical}
+.formrow{display:flex;gap:8px}.formrow>*{flex:1}
+.formbuttons{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.thumb-preview-box{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);display:none;align-items:center;gap:10px}
+.thumb-preview-box.show{display:flex}
+.thumb-preview-box img{width:76px;height:54px;object-fit:cover;border-radius:8px;background:var(--panel2)}
+.thumb-status{font-size:11.5px;color:var(--muted);line-height:1.4}
+
+.cloud-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px}
+.cloud-box h3{margin:0;font-size:14px;color:var(--accent)}
+.cloud-box p{margin:0;font-size:12px;color:var(--muted);line-height:1.45}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#22252c;border:1px solid var(--accent);color:var(--text);padding:10px 16px;border-radius:99px;font-size:12.5px;z-index:20;box-shadow:0 8px 24px #0009;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px}
 </style>
 </head>
 <body>
-<header><div class="brand">mind<span>space</span></div><div class="sub">Sua mente, organizada do seu jeito.</div></header>
+<header>
+  <div class="topbar">
+    <div>
+      <div class="brand">mind<span>space</span> <span class="badge-v2">v2.0</span></div>
+      <div class="sub">Biblioteca, Moodboard &amp; Descobertas</div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="viewToggle" title="Alternar entre Grade e Moodboard">▦ Moodboard</button>
+      <button class="icon-btn" id="cloudBtn" title="Sincronização em Nuvem e Backup"><span class="sync-dot" id="syncDot"></span> Nuvem</button>
+    </div>
+  </div>
+</header>
+
 <main>
-<input id="search" class="search" type="search" placeholder="Buscar ideias, assuntos, etiquetas...">
-<div class="toolbar" id="filters">
-<button class="primary" data-filter="Tudo">Tudo</button><button data-filter="Arte">Arte</button><button data-filter="Estudos">Estudos</button><button data-filter="Inspiração">Inspiração</button><button data-filter="Projetos">Projetos</button><button data-filter="Favoritos">★ Favoritos</button>
-</div>
-<div class="sectionhead"><h2 id="heading">Sua biblioteca</h2><span class="count" id="count">0 itens</span></div>
-<div class="grid" id="grid"></div>
-<div class="notice">Seus dados ficam armazenados neste navegador, neste aparelho. Limpar os dados do navegador pode apagar sua biblioteca. Exporte um backup regularmente.</div>
+  <div class="search-row">
+    <input id="search" class="search" type="search" placeholder="Buscar ideias, links, etiquetas...">
+  </div>
+
+  <div class="nav-tabs" id="mainTabs">
+    <button class="nav-tab active" data-tab="library">📚 Minha Biblioteca</button>
+    <button class="nav-tab" data-tab="discover">🧭 Descobrir (YouTube &amp; Pinterest)</button>
+  </div>
+
+  <!-- TAB 1: LIBRARY & MOODBOARD -->
+  <section id="librarySection">
+    <div class="toolbar" id="filters">
+      <button class="primary" data-filter="Tudo">Tudo</button>
+      <button data-filter="Inspiração">Inspiração</button>
+      <button data-filter="Arte">Arte</button>
+      <button data-filter="Estudos">Estudos</button>
+      <button data-filter="Projetos">Projetos</button>
+      <button data-filter="Favoritos">★ Favoritos</button>
+    </div>
+    <div class="sectionhead">
+      <h2 id="heading">Sua biblioteca</h2>
+      <span class="count" id="count">0 itens</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- TAB 2: DISCOVERY (YOUTUBE & PINTEREST) -->
+  <section id="discoverSection" style="display:none">
+    <div class="discover-box">
+      <div class="discover-sources">
+        <button class="src-btn yt active" id="srcYt">▶ YouTube (Vídeos &amp; Aulas)</button>
+        <button class="src-btn pin" id="srcPin">📌 Pinterest (Moodboard &amp; Visual)</button>
+      </div>
+      <div class="search-row">
+        <input id="discoverQuery" class="search" type="search" placeholder="Pesquisar vídeos no YouTube para salvar...">
+        <button class="primary" id="discoverSearchBtn" style="border-radius:14px;padding:13px 16px">Buscar</button>
+      </div>
+      <div class="topic-chips" id="topicChips">
+        <button class="topic-chip" data-q="design minimalista interface">UI/UX &amp; Design</button>
+        <button class="topic-chip" data-q="arte digital pintura processo">Arte &amp; Ilustração</button>
+        <button class="topic-chip" data-q="arquitetura interiores moodboard">Arquitetura &amp; Espaços</button>
+        <button class="topic-chip" data-q="produtividade segundo cerebro">Conhecimento &amp; Foco</button>
+        <button class="topic-chip" data-q="fotografia cinematografica cores">Fotografia &amp; Cores</button>
+      </div>
+      <div id="discoverResults"></div>
+    </div>
+  </section>
 </main>
+
 <button class="fab" id="add" aria-label="Adicionar item">＋</button>
+
+<!-- EDITOR MODAL -->
 <dialog id="editor">
-<form id="itemForm">
-<h2 id="formTitle">Adicionar à biblioteca</h2>
-<input type="hidden" id="itemId">
-<label>Título<input id="title" maxlength="100" required placeholder="Ex.: Ideia para uma pintura"></label>
-<label>Tipo<select id="type"><option>Nota</option><option>Link</option><option>Imagem</option><option>Vídeo</option><option>PDF / arquivo</option></select></label>
-<label>Link ou endereço (opcional)<input id="url" type="url" placeholder="https://..."></label>
-<label>Descrição / conteúdo<textarea id="description" placeholder="Escreva sua ideia ou observação..."></textarea></label>
-<label>Categoria<select id="category"><option>Inspiração</option><option>Arte</option><option>Estudos</option><option>Projetos</option><option>Outros</option></select></label>
-<label>Etiquetas (separe por vírgulas)<input id="tags" placeholder="surrealismo, cores, desenho"></label>
-<label>Imagem (opcional)<input id="image" type="file" accept="image/*"></label>
-<div class="formbuttons"><button type="button" id="cancel">Cancelar</button><button class="primary" type="submit">Salvar</button></div>
-</form>
+  <form id="itemForm">
+    <h2 id="formTitle">Adicionar à biblioteca</h2>
+    <input type="hidden" id="itemId">
+    <input type="hidden" id="autoThumbUrl">
+    <label>Link ou endereço (cola aqui para puxar thumbnail automática)
+      <input id="url" type="url" placeholder="https://youtube.com/... ou https://pinterest.com/...">
+    </label>
+    <div class="thumb-preview-box" id="thumbPreviewBox">
+      <img id="thumbPreviewImg" src="" alt="Prévia">
+      <div class="thumb-status" id="thumbStatus">Thumbnail detectada automaticamente!</div>
+    </div>
+    <label>Título
+      <input id="title" maxlength="120" required placeholder="Ex.: Referência de paleta ou aula">
+    </label>
+    <div class="formrow">
+      <label>Tipo
+        <select id="type">
+          <option>Nota</option>
+          <option>Link</option>
+          <option>Imagem</option>
+          <option>Vídeo</option>
+          <option>PDF / arquivo</option>
+        </select>
+      </label>
+      <label>Categoria
+        <select id="category">
+          <option>Inspiração</option>
+          <option>Arte</option>
+          <option>Estudos</option>
+          <option>Projetos</option>
+          <option>Outros</option>
+        </select>
+      </label>
+    </div>
+    <label>Descrição / anotações
+      <textarea id="description" placeholder="Escreva sua ideia, resumo ou observação..."></textarea>
+    </label>
+    <label>Etiquetas (separe por vírgulas)
+      <input id="tags" placeholder="moodboard, cores, estudo, youtube">
+    </label>
+    <label>Ou envie uma imagem do aparelho (opcional, até 2 MB)
+      <input id="image" type="file" accept="image/*">
+    </label>
+    <div class="formbuttons">
+      <button type="button" id="cancel">Cancelar</button>
+      <button class="primary" type="submit">Salvar</button>
+    </div>
+  </form>
 </dialog>
-<footer>Mindspace • biblioteca pessoal offline</footer>
+
+<!-- CLOUD & BACKUP MODAL -->
+<dialog id="cloudModal">
+  <div style="display:grid;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>☁️ Nuvem &amp; Sincronização</h2>
+      <button type="button" id="closeCloud">✕</button>
+    </div>
+
+    <div class="cloud-box">
+      <h3>GitHub Gist Sync (100% Gratuito)</h3>
+      <p>Sincronize sua biblioteca entre celular e PC usando um Gist secreto na sua conta gratuita do GitHub.</p>
+      <label>GitHub Personal Access Token (permissão: <code>gist</code>)
+        <input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+      </label>
+      <label>ID do Gist (deixe vazio para criar automaticamente no 1º envio)
+        <input id="ghGistId" placeholder="Ex.: a1b2c3d4e5f6...">
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input id="ghAutoSync" type="checkbox" style="width:auto"> Sincronizar automaticamente ao salvar itens
+      </label>
+      <div class="formrow">
+        <button type="button" class="primary" id="cloudPushBtn">⬆ Enviar p/ Nuvem</button>
+        <button type="button" id="cloudPullBtn">⬇ Baixar da Nuvem</button>
+      </div>
+      <div id="cloudStatus" style="font-size:11.5px;color:var(--muted)"></div>
+    </div>
+
+    <div class="cloud-box">
+      <h3>Backup Manual (Arquivo JSON)</h3>
+      <p>Exporte toda a sua biblioteca para um arquivo ou restaure um backup anterior.</p>
+      <div class="formrow">
+        <button type="button" id="exportJsonBtn">📥 Exportar JSON</button>
+        <button type="button" id="importJsonBtn">📤 Importar JSON</button>
+        <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none">
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+<footer>Mindspace v2.0 • Biblioteca, Moodboard &amp; Nuvem</footer>
+
 <script>
-const DB='mindspace-items-v1';
-let items=JSON.parse(localStorage.getItem(DB)||'[]'), filter='Tudo';
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem(DB,JSON.stringify(items));render()}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){
- const q=$('search').value.toLowerCase().trim();
- const shown=items.filter(x=>(filter==='Tudo'||(filter==='Favoritos'?x.favorite:x.category===filter)) &&
- [x.title,x.description,x.category,(x.tags||[]).join(' '),x.type].join(' ').toLowerCase().includes(q));
- $('count').textContent=`${shown.length} ${shown.length===1?'item':'itens'}`;
- $('heading').textContent=filter==='Tudo'?'Sua biblioteca':filter;
- $('grid').innerHTML=shown.length?shown.map(x=>`<article class="card">
- <div class="preview">${x.image?`<img src="${x.image}" alt="">`:({'Nota':'✎','Link':'↗','Imagem':'▧','Vídeo':'▶','PDF / arquivo':'▤'}[x.type]||'✧')}</div>
- <div class="content"><div class="cardtitle">${esc(x.title)}</div><div class="desc">${esc(x.description||x.url||x.type)}</div>
- <div class="tags"><span class="tag">${esc(x.category)}</span>${(x.tags||[]).slice(0,3).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div>
- <div class="actions"><button onclick="toggleFav('${x.id}')">${x.favorite?'★ Favorito':'☆ Favoritar'}</button><button onclick="editItem('${x.id}')">Editar</button><button onclick="deleteItem('${x.id}')">Excluir</button></div>
- ${x.url?`<div class="actions"><button onclick="openLink('${encodeURIComponent(x.url)}')">Abrir link ↗</button></div>`:''}</div></article>`).join(''):'<div class="empty">Ainda não há itens aqui.<br>Toque no + para guardar sua primeira ideia.</div>';
+const DB = 'mindspace-items-v1';
+const CLOUD_CFG = 'mindspace-cloud-v1';
+let items = JSON.parse(localStorage.getItem(DB) || '[]');
+let cloudCfg = JSON.parse(localStorage.getItem(CLOUD_CFG) || '{}');
+let filter = 'Tudo';
+let isMoodboard = localStorage.getItem('mindspace-view') === 'moodboard';
+let expandedIds = new Set();
+let discoverSource = 'yt';
+let thumbDebounce = null;
+
+const $ = id => document.getElementById(id);
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2800);
 }
-function openLink(u){const url=decodeURIComponent(u);if(/^https?:\/\//i.test(url))window.open(url,'_blank','noopener')}
-function toggleFav(id){items=items.map(x=>x.id===id?{...x,favorite:!x.favorite}:x);save()}
-function deleteItem(id){if(confirm('Excluir este item?')){items=items.filter(x=>x.id!==id);save()}}
-function editItem(id){const x=items.find(x=>x.id===id);if(!x)return;fillForm(x);$('editor').showModal()}
-function fillForm(x={}){$('itemId').value=x.id||'';$('title').value=x.title||'';$('type').value=x.type||'Nota';$('url').value=x.url||'';$('description').value=x.description||'';$('category').value=x.category||'Inspiração';$('tags').value=(x.tags||[]).join(', ');$('image').value='';$('formTitle').textContent=x.id?'Editar item':'Adicionar à biblioteca'}
-$('add').onclick=()=>{fillForm();$('editor').showModal()};$('cancel').onclick=()=>$('editor').close();
-$('search').oninput=render;
-$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.filter;[...$('filters').children].forEach(x=>x.classList.toggle('primary',x===b));render()};
-$('itemForm').onsubmit=async e=>{e.preventDefault();const id=$('itemId').value||crypto.randomUUID();const old=items.find(x=>x.id===id);let image=old?.image||'';
- const file=$('image').files[0];if(file){if(file.size>2*1024*1024){alert('Escolha uma imagem de até 2 MB para manter o aplicativo leve.');return}image=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
- const x={id,title:$('title').value.trim(),type:$('type').value,url:$('url').value.trim(),description:$('description').value.trim(),category:$('category').value,tags:$('tags').value.split(',').map(t=>t.trim()).filter(Boolean),image,favorite:old?.favorite||false,created:old?.created||Date.now()};
- items=old?items.map(v=>v.id===id?x:v):[x,...items];save();$('editor').close();};
+
+function esc(s = '') {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function extractYouTubeId(url) {
+  if (!url) return null;
+  const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+function getDisplayImage(x) {
+  if (x.image) return x.image;
+  if (x.thumbUrl) return x.thumbUrl;
+  const ytId = extractYouTubeId(x.url);
+  if (ytId) return `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+  return '';
+}
+
+function save(skipCloud = false) {
+  localStorage.setItem(DB, JSON.stringify(items));
+  render();
+  if (!skipCloud && cloudCfg.autoSync && cloudCfg.token) {
+    pushToGitHubGist(true);
+  }
+}
+
+function updateViewMode() {
+  const grid = $('grid');
+  grid.classList.toggle('moodboard', isMoodboard);
+  $('viewToggle').textContent = isMoodboard ? '⊞ Grade' : '▦ Moodboard';
+  $('viewToggle').classList.toggle('active', isMoodboard);
+}
+
+function render() {
+  updateViewMode();
+  const q = $('search').value.toLowerCase().trim();
+  const shown = items.filter(x =>
+    (filter === 'Tudo' || (filter === 'Favoritos' ? x.favorite : x.category === filter)) &&
+    [x.title, x.description, x.category, (x.tags || []).join(' '), x.type, x.url].join(' ').toLowerCase().includes(q)
+  );
+
+  $('count').textContent = `${shown.length} ${shown.length === 1 ? 'item' : 'itens'}`;
+  $('heading').textContent = filter === 'Tudo' ? (isMoodboard ? 'Moodboard Visual' : 'Sua biblioteca') : filter;
+
+  if (!shown.length) {
+    $('grid').innerHTML = `<div class="empty">Nenhum item encontrado aqui.<br>Toque no <b>＋</b> para guardar uma ideia, cole um link ou explore na aba <b>Descobrir</b>.</div>`;
+    return;
+  }
+
+  $('grid').innerHTML = shown.map(x => {
+    const img = getDisplayImage(x);
+    const expanded = expandedIds.has(x.id);
+    const ytId = extractYouTubeId(x.url);
+    const iconMap = {'Nota':'✎','Link':'↗','Imagem':'▧','Vídeo':'▶','PDF / arquivo':'▤'};
+    const dateStr = x.created ? new Date(x.created).toLocaleDateString('pt-BR') : '';
+
+    return `<article class="card ${expanded ? 'expanded' : ''}" data-id="${x.id}">
+      <div class="preview" onclick="toggleExpand('${x.id}')">
+        ${img ? `<img src="${esc(img)}" loading="lazy" alt="" onerror="this.style.display='none'">` : (iconMap[x.type] || '✧')}
+        <span class="type-pill">${esc(x.type)}</span>
+        <span class="expand-badge" title="${expanded ? 'Recolher' : 'Expandir cartão'}">${expanded ? '⤡' : '⤢'}</span>
+      </div>
+      <div class="content">
+        <div class="cardtitle" onclick="toggleExpand('${x.id}')">${esc(x.title)}</div>
+        <div class="desc ${expanded ? '' : 'clamped'}">${esc(x.description || x.url || x.type)}</div>
+        <div class="tags">
+          <span class="tag">${esc(x.category)}</span>
+          ${(x.tags || []).slice(0, expanded ? 12 : 3).map(t => `<span class="tag">#${esc(t)}</span>`).join('')}
+        </div>
+
+        <div class="expanded-extra">
+          ${ytId && expanded ? `<iframe class="yt-embed" src="https://www.youtube-nocookie.com/embed/${ytId}" allowfullscreen loading="lazy"></iframe>` : ''}
+          ${x.url ? `<div style="margin-top:8px;font-size:12px;word-break:break-all"><a href="${esc(x.url)}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(x.url)}</a></div>` : ''}
+          ${dateStr ? `<div style="margin-top:6px;font-size:11px;color:var(--muted)">Salvo em ${dateStr}</div>` : ''}
+        </div>
+
+        <div class="actions">
+          <button onclick="toggleExpand('${x.id}')">${expanded ? 'Recolher' : 'Expandir'}</button>
+          <button onclick="toggleFav('${x.id}')">${x.favorite ? '★' : '☆'}</button>
+          <button onclick="shareItem('${x.id}')">Compartilhar</button>
+          <button onclick="editItem('${x.id}')">Editar</button>
+          <button onclick="deleteItem('${x.id}')">Excluir</button>
+          ${x.url ? `<button onclick="openLink('${encodeURIComponent(x.url)}')">Abrir ↗</button>` : ''}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function toggleExpand(id) {
+  if (expandedIds.has(id)) expandedIds.delete(id);
+  else expandedIds.add(id);
+  render();
+}
+
+function openLink(u) {
+  const url = decodeURIComponent(u);
+  if (/^https?:\/\//i.test(url)) window.open(url, '_blank', 'noopener');
+}
+
+function toggleFav(id) {
+  items = items.map(x => x.id === id ? {...x, favorite: !x.favorite} : x);
+  save();
+}
+
+function deleteItem(id) {
+  if (confirm('Excluir este item da biblioteca?')) {
+    items = items.filter(x => x.id !== id);
+    expandedIds.delete(id);
+    save();
+    showToast('Item excluído');
+  }
+}
+
+async function shareItem(id) {
+  const x = items.find(i => i.id === id);
+  if (!x) return;
+  const shareData = {
+    title: x.title,
+    text: `${x.title}${x.description ? ' — ' + x.description : ''}`,
+    url: x.url || location.href
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); } catch (_) {}
+  } else {
+    const copyTxt = `${shareData.text} ${x.url || ''}`.trim();
+    await navigator.clipboard?.writeText(copyTxt);
+    showToast('Link e texto copiados para compartilhar!');
+  }
+}
+
+/* AUTOMATIC THUMBNAIL & METADATA DETECTION FROM URL */
+async function detectThumbnailFromUrl(rawUrl) {
+  const url = (rawUrl || '').trim();
+  const box = $('thumbPreviewBox');
+  const img = $('thumbPreviewImg');
+  const status = $('thumbStatus');
+
+  if (!url || !/^https?:\/\//i.test(url)) {
+    box.classList.remove('show');
+    $('autoThumbUrl').value = '';
+    return;
+  }
+
+  // 1. Direct Image URL
+  if (/\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/i.test(url)) {
+    $('autoThumbUrl').value = url;
+    img.src = url;
+    box.classList.add('show');
+    status.textContent = 'Imagem direta detectada!';
+    if ($('type').value === 'Nota') $('type').value = 'Imagem';
+    return;
+  }
+
+  // 2. YouTube URL
+  const ytId = extractYouTubeId(url);
+  if (ytId) {
+    const ytThumb = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+    $('autoThumbUrl').value = ytThumb;
+    img.src = ytThumb;
+    box.classList.add('show');
+    status.textContent = 'Thumbnail do YouTube carregada!';
+    $('type').value = 'Vídeo';
+    if (!$('title').value.trim()) {
+      try {
+        const res = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(url)}`);
+        const data = await res.json();
+        if (data && data.title && !$('title').value.trim()) {
+          $('title').value = data.title.slice(0, 120);
+        }
+      } catch (_) {}
+    }
+    return;
+  }
+
+  // 3. Pinterest or General Web Link via Microlink OpenGraph API
+  box.classList.add('show');
+  status.textContent = 'Buscando capa e título do link...';
+  if ($('type').value === 'Nota') $('type').value = 'Link';
+
+  try {
+    const res = await fetch(`https://api.microlink.io/?url=${encodeURIComponent(url)}`);
+    const json = await res.json();
+    if (json && json.status === 'success' && json.data) {
+      const foundImg = json.data.image?.url || json.data.logo?.url || '';
+      if (foundImg) {
+        $('autoThumbUrl').value = foundImg;
+        img.src = foundImg;
+        status.textContent = 'Thumbnail extraída automaticamente do link!';
+      } else {
+        box.classList.remove('show');
+      }
+      if (json.data.title && !$('title').value.trim()) {
+        $('title').value = json.data.title.slice(0, 120);
+      }
+      if (json.data.description && !$('description').value.trim()) {
+        $('description').value = json.data.description.slice(0, 300);
+      }
+      if (url.includes('pinterest.') && !$('tags').value.includes('pinterest')) {
+        $('tags').value = ($('tags').value ? $('tags').value + ', ' : '') + 'pinterest';
+      }
+    } else {
+      box.classList.remove('show');
+    }
+  } catch (_) {
+    status.textContent = 'Não foi possível carregar prévia automática deste link.';
+  }
+}
+
+$('url').addEventListener('input', e => {
+  clearTimeout(thumbDebounce);
+  thumbDebounce = setTimeout(() => detectThumbnailFromUrl(e.target.value), 550);
+});
+
+function editItem(id) {
+  const x = items.find(x => x.id === id);
+  if (!x) return;
+  fillForm(x);
+  $('editor').showModal();
+}
+
+function fillForm(x = {}) {
+  $('itemId').value = x.id || '';
+  $('title').value = x.title || '';
+  $('type').value = x.type || 'Nota';
+  $('url').value = x.url || '';
+  $('description').value = x.description || '';
+  $('category').value = x.category || 'Inspiração';
+  $('tags').value = (x.tags || []).join(', ');
+  $('image').value = '';
+  $('autoThumbUrl').value = x.thumbUrl || '';
+  $('formTitle').textContent = x.id ? 'Editar item' : 'Adicionar à biblioteca';
+
+  const preview = x.image || x.thumbUrl || '';
+  if (preview) {
+    $('thumbPreviewImg').src = preview;
+    $('thumbStatus').textContent = 'Capa atual carregada';
+    $('thumbPreviewBox').classList.add('show');
+  } else {
+    $('thumbPreviewBox').classList.remove('show');
+  }
+}
+
+$('add').onclick = () => { fillForm(); $('editor').showModal(); };
+$('cancel').onclick = () => $('editor').close();
+$('search').oninput = render;
+
+$('viewToggle').onclick = () => {
+  isMoodboard = !isMoodboard;
+  localStorage.setItem('mindspace-view', isMoodboard ? 'moodboard' : 'grid');
+  render();
+};
+
+$('filters').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  filter = b.dataset.filter;
+  [...$('filters').children].forEach(x => x.classList.toggle('primary', x === b));
+  render();
+};
+
+$('itemForm').onsubmit = async e => {
+  e.preventDefault();
+  const id = $('itemId').value || crypto.randomUUID();
+  const old = items.find(x => x.id === id);
+  let image = old?.image || '';
+  const file = $('image').files[0];
+  if (file) {
+    if (file.size > 2 * 1024 * 1024) {
+      alert('Escolha uma imagem de até 2 MB para manter o aplicativo leve.');
+      return;
+    }
+    image = await new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+  }
+
+  const urlVal = $('url').value.trim();
+  const ytId = extractYouTubeId(urlVal);
+  const thumbUrl = $('autoThumbUrl').value || (ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : (old?.thumbUrl || ''));
+
+  const x = {
+    id,
+    title: $('title').value.trim(),
+    type: $('type').value,
+    url: urlVal,
+    description: $('description').value.trim(),
+    category: $('category').value,
+    tags: $('tags').value.split(',').map(t => t.trim()).filter(Boolean),
+    image,
+    thumbUrl,
+    favorite: old?.favorite || false,
+    created: old?.created || Date.now()
+  };
+
+  items = old ? items.map(v => v.id === id ? x : v) : [x, ...items];
+  save();
+  $('editor').close();
+  showToast(old ? 'Item atualizado!' : 'Salvo no Mindspace!');
+};
+
+/* MAIN TABS & DISCOVERY (YOUTUBE & PINTEREST) */
+$('mainTabs').onclick = e => {
+  const btn = e.target.closest('.nav-tab');
+  if (!btn) return;
+  [...$('mainTabs').children].forEach(t => t.classList.toggle('active', t === btn));
+  const tab = btn.dataset.tab;
+  $('librarySection').style.display = tab === 'library' ? 'block' : 'none';
+  $('discoverSection').style.display = tab === 'discover' ? 'block' : 'none';
+  if (tab === 'discover' && !$('discoverResults').innerHTML) {
+    runDiscovery('design minimalista inspiracao');
+  }
+};
+
+$('srcYt').onclick = () => {
+  discoverSource = 'yt';
+  $('srcYt').classList.add('active');
+  $('srcPin').classList.remove('active');
+  $('discoverQuery').placeholder = 'Pesquisar vídeos e aulas no YouTube...';
+  runDiscovery($('discoverQuery').value || 'design minimalista inspiracao');
+};
+
+$('srcPin').onclick = () => {
+  discoverSource = 'pin';
+  $('srcPin').classList.add('active');
+  $('srcYt').classList.remove('active');
+  $('discoverQuery').placeholder = 'Explorar ideias visuais no Pinterest...';
+  runDiscovery($('discoverQuery').value || 'design minimalista moodboard');
+};
+
+$('topicChips').onclick = e => {
+  const chip = e.target.closest('.topic-chip');
+  if (!chip) return;
+  $('discoverQuery').value = chip.dataset.q;
+  runDiscovery(chip.dataset.q);
+};
+
+$('discoverSearchBtn').onclick = () => runDiscovery($('discoverQuery').value);
+$('discoverQuery').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); runDiscovery($('discoverQuery').value); }
+});
+
+async function runDiscovery(rawQ) {
+  const q = (rawQ || 'inspiração criativa').trim();
+  const box = $('discoverResults');
+
+  if (discoverSource === 'pin') {
+    const pinSearchUrl = `https://www.pinterest.com/search/pins/?q=${encodeURIComponent(q)}`;
+    const ideasUrl = `https://www.pinterest.com/ideas/`;
+    box.innerHTML = `
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px">
+        <div style="font-size:14px;font-weight:700">📌 Descoberta Visual no Pinterest: "${esc(q)}"</div>
+        <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.5">
+          Explore painéis no Pinterest e use o botão <b>Compartilhar → Mindspace</b> no seu celular (ou cole o link do Pin aqui) para puxar a imagem direto para o seu Moodboard!
+        </p>
+        <div class="formrow">
+          <a href="${pinSearchUrl}" target="_blank" rel="noopener" style="text-decoration:none">
+            <button type="button" class="primary" style="width:100%;background:#e60023;color:#fff">Abrir busca no Pinterest ↗</button>
+          </a>
+          <a href="${ideasUrl}" target="_blank" rel="noopener" style="text-decoration:none">
+            <button type="button" style="width:100%">Explorar Tendências ↗</button>
+          </a>
+        </div>
+        <div style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px">
+          <span style="font-size:12px;color:var(--accent);font-weight:600">Colar link de um Pin para salvar agora:</span>
+          <div class="search-row">
+            <input id="quickPinUrl" type="url" placeholder="https://br.pinterest.com/pin/...">
+            <button type="button" class="primary" onclick="quickImportPin()">Importar</button>
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  // YouTube Discovery via public Piped APIs with graceful fallback
+  box.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">Buscando vídeos no YouTube sobre "${esc(q)}"...</div>`;
+  const pipedInstances = [
+    'https://pipedapi.kavin.rocks',
+    'https://pipedapi.tokhmi.xyz',
+    'https://api.piped.projectsegfau.lt'
+  ];
+
+  let results = null;
+  for (const base of pipedInstances) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4500);
+      const res = await fetch(`${base}/search?q=${encodeURIComponent(q)}&filter=videos`, {signal: controller.signal});
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Array.isArray(data.items) && data.items.length) {
+          results = data.items.filter(i => i.url && i.title).slice(0, 8);
+          break;
+        }
+      }
+    } catch (_) {}
+  }
+
+  if (results && results.length) {
+    box.innerHTML = `<div class="discover-grid">${results.map(v => {
+      const fullUrl = v.url.startsWith('http') ? v.url : `https://www.youtube.com${v.url}`;
+      const ytId = extractYouTubeId(fullUrl);
+      const thumb = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : (v.thumbnail || '');
+      const safeTitle = esc(v.title);
+      const author = esc(v.uploaderName || 'YouTube');
+      return `<div class="d-card">
+        <img src="${esc(thumb)}" loading="lazy" alt="">
+        <div class="d-card-body">
+          <div>
+            <div class="d-card-title">${safeTitle}</div>
+            <div class="d-card-meta" style="margin-top:4px">${author}</div>
+          </div>
+          <div class="formrow">
+            <button type="button" class="primary" onclick="saveDiscoveredItem('${encodeURIComponent(v.title)}','${encodeURIComponent(fullUrl)}','${encodeURIComponent(thumb)}','Vídeo','Estudos')">＋ Salvar</button>
+            <button type="button" onclick="openLink('${encodeURIComponent(fullUrl)}')">Assistir ↗</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  } else {
+    const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+    box.innerHTML = `
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px">
+        <div style="font-size:13.5px;font-weight:700">▶ Explorar "${esc(q)}" no YouTube</div>
+        <p style="margin:0;font-size:12px;color:var(--muted)">Abra a busca no YouTube e compartilhe qualquer vídeo para o Mindspace para salvar com thumbnail automática.</p>
+        <a href="${ytUrl}" target="_blank" rel="noopener" style="text-decoration:none">
+          <button type="button" class="primary" style="width:100%">Abrir resultados no YouTube ↗</button>
+        </a>
+      </div>`;
+  }
+}
+
+function quickImportPin() {
+  const u = $('quickPinUrl')?.value?.trim();
+  if (!u) return;
+  fillForm({url: u, type: 'Link', category: 'Inspiração', tags: ['pinterest', 'moodboard']});
+  $('editor').showModal();
+  detectThumbnailFromUrl(u);
+}
+
+function saveDiscoveredItem(encTitle, encUrl, encThumb, type, category) {
+  const title = decodeURIComponent(encTitle);
+  const url = decodeURIComponent(encUrl);
+  const thumbUrl = decodeURIComponent(encThumb);
+  const x = {
+    id: crypto.randomUUID(),
+    title,
+    type,
+    url,
+    description: 'Descoberto via Mindspace Explorar',
+    category,
+    tags: ['descoberta', 'youtube'],
+    image: '',
+    thumbUrl,
+    favorite: false,
+    created: Date.now()
+  };
+  items = [x, ...items];
+  save();
+  showToast('Salvo na sua biblioteca!');
+}
+
+/* CLOUD SYNC (GITHUB GIST) & JSON BACKUP */
+function updateSyncIndicator(state) {
+  const dot = $('syncDot');
+  dot.className = 'sync-dot' + (state ? ' ' + state : '');
+}
+
+$('cloudBtn').onclick = () => {
+  $('ghToken').value = cloudCfg.token || '';
+  $('ghGistId').value = cloudCfg.gistId || '';
+  $('ghAutoSync').checked = !!cloudCfg.autoSync;
+  $('cloudModal').showModal();
+};
+$('closeCloud').onclick = () => $('cloudModal').close();
+
+function saveCloudSettings() {
+  cloudCfg = {
+    token: $('ghToken').value.trim(),
+    gistId: $('ghGistId').value.trim(),
+    autoSync: $('ghAutoSync').checked
+  };
+  localStorage.setItem(CLOUD_CFG, JSON.stringify(cloudCfg));
+}
+
+async function pushToGitHubGist(silent = false) {
+  if (!silent) saveCloudSettings();
+  if (!cloudCfg.token) {
+    if (!silent) $('cloudStatus').textContent = 'Informe seu token do GitHub primeiro.';
+    return;
+  }
+  updateSyncIndicator('syncing');
+  if (!silent) $('cloudStatus').textContent = 'Enviando biblioteca para a nuvem...';
+
+  const payload = {
+    description: 'Mindspace Cloud Backup',
+    public: false,
+    files: {
+      'mindspace-library.json': {
+        content: JSON.stringify({version: 2, updatedAt: Date.now(), items})
+      }
+    }
+  };
+
+  try {
+    const endpoint = cloudCfg.gistId
+      ? `https://api.github.com/gists/${cloudCfg.gistId}`
+      : 'https://api.github.com/gists';
+    const method = cloudCfg.gistId ? 'PATCH' : 'POST';
+
+    const res = await fetch(endpoint, {
+      method,
+      headers: {
+        'Authorization': `Bearer ${cloudCfg.token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (data.id && data.id !== cloudCfg.gistId) {
+      cloudCfg.gistId = data.id;
+      $('ghGistId').value = data.id;
+      localStorage.setItem(CLOUD_CFG, JSON.stringify(cloudCfg));
+    }
+    updateSyncIndicator('ok');
+    const msg = `Sincronizado na nuvem (${new Date().toLocaleTimeString('pt-BR')})`;
+    $('cloudStatus').textContent = msg;
+    if (!silent) showToast(msg);
+  } catch (err) {
+    updateSyncIndicator('');
+    $('cloudStatus').textContent = 'Erro ao sincronizar. Verifique seu Token e ID do Gist.';
+    if (!silent) showToast('Falha na sincronização com a nuvem');
+  }
+}
+
+async function pullFromGitHubGist() {
+  saveCloudSettings();
+  if (!cloudCfg.token || !cloudCfg.gistId) {
+    $('cloudStatus').textContent = 'Informe o Token e o ID do Gist para baixar.';
+    return;
+  }
+  updateSyncIndicator('syncing');
+  $('cloudStatus').textContent = 'Baixando biblioteca da nuvem...';
+
+  try {
+    const res = await fetch(`https://api.github.com/gists/${cloudCfg.gistId}`, {
+      headers: {
+        'Authorization': `Bearer ${cloudCfg.token}`,
+        'Accept': 'application/vnd.github+json'
+      }
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const raw = data.files?.['mindspace-library.json']?.content;
+    if (!raw) throw new Error('Arquivo não encontrado no Gist');
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed.items)) {
+      items = parsed.items;
+      save(true);
+      updateSyncIndicator('ok');
+      $('cloudStatus').textContent = `Biblioteca restaurada (${items.length} itens)!`;
+      showToast('Biblioteca baixada da nuvem!');
+    }
+  } catch (err) {
+    updateSyncIndicator('');
+    $('cloudStatus').textContent = 'Erro ao baixar da nuvem. Confira Token e Gist ID.';
+  }
+}
+
+$('cloudPushBtn').onclick = () => pushToGitHubGist(false);
+$('cloudPullBtn').onclick = () => pullFromGitHubGist();
+
+$('exportJsonBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify({version: 2, exportedAt: new Date().toISOString(), items}, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `mindspace-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  showToast('Backup JSON baixado!');
+};
+
+$('importJsonBtn').onclick = () => $('importJsonInput').click();
+$('importJsonInput').onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    const imported = Array.isArray(data) ? data : data.items;
+    if (!Array.isArray(imported)) throw new Error('Formato inválido');
+    const existingIds = new Set(items.map(i => i.id));
+    const merged = [...items, ...imported.filter(i => !existingIds.has(i.id))];
+    items = merged;
+    save();
+    showToast(`${imported.length} itens importados!`);
+  } catch (_) {
+    alert('Arquivo de backup inválido.');
+  }
+};
+
+/* WEB SHARE TARGET HANDLER (RECEIVE SHARES FROM ANDROID / APK) */
+function openSharedPayload(sharedTitle, sharedText, sharedUrl) {
+  if (!sharedUrl && sharedText) {
+    const urlMatch = sharedText.match(/https?:\/\/[^\s]+/i);
+    if (urlMatch) sharedUrl = urlMatch[0];
+  }
+  if (sharedTitle || sharedText || sharedUrl) {
+    const cleanDesc = (sharedText || '').replace(sharedUrl, '').trim();
+    fillForm({
+      title: sharedTitle || (sharedUrl.includes('youtu') ? 'Vídeo do YouTube' : 'Referência compartilhada'),
+      url: sharedUrl,
+      description: cleanDesc,
+      type: sharedUrl ? (extractYouTubeId(sharedUrl) ? 'Vídeo' : 'Link') : 'Nota',
+      category: 'Inspiração',
+      tags: ['compartilhado']
+    });
+    $('editor').showModal();
+    if (sharedUrl) detectThumbnailFromUrl(sharedUrl);
+  }
+}
+
+window.receiveAndroidShare = (title, text) => openSharedPayload(title, text, '');
+
+function handleIncomingShare() {
+  const params = new URLSearchParams(location.search);
+  const sharedTitle = params.get('title') || '';
+  const sharedText = params.get('text') || '';
+  const sharedUrl = params.get('url') || '';
+  if (sharedTitle || sharedText || sharedUrl) {
+    openSharedPayload(sharedTitle, sharedText, sharedUrl);
+    history.replaceState({}, document.title, location.pathname);
+  }
+}
+
+if (cloudCfg.token) updateSyncIndicator('ok');
 render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+handleIncomingShare();
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
 </script>
-</body></html>
+</body>
+</html>

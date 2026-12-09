@@ -1,0 +1,43 @@
+MINDSPACE v2.0 — Biblioteca, Moodboard, Nuvem & Gerador de .APK no GitHub
+=============================================================================
+
+NOVIDADES DESTA VERSÃO (v2.0):
+1. ☁️ Nuvem (GitHub Gist Sync + Backup JSON):
+   - Sincronize gratuitamente sua biblioteca entre dispositivos usando um Token
+     do GitHub com permissão "gist", ou exporte/importe arquivos JSON.
+2. ▦ Moodboard:
+   - Botão no topo para alternar entre Grade clássica e Moodboard estilo Pinterest.
+3. ⤢ Cartões expansíveis:
+   - Toque em qualquer cartão ou em "Expandir" para ver a imagem inteira, texto
+     completo, link clicável e player de vídeo do YouTube embutido.
+4. 📲 Opção de compartilhar para salvar:
+   - Tanto no PWA quanto no APK nativo, o Mindspace aparece no menu "Compartilhar"
+     do Android (YouTube, Pinterest, Chrome, etc.) e preenche o cartão na hora.
+5. 🖼️ Thumbnail automática com link:
+   - Cole qualquer link (YouTube, Pinterest, artigos, imagens) e a capa + título
+     são carregados automaticamente.
+6. 🧭 Descoberta de inspirações e conhecimento (YouTube & Pinterest):
+   - Nova aba "Descobrir" para buscar vídeos/aulas no YouTube e salvar com 1 toque,
+     além de explorar e importar Pins do Pinterest.
+
+=============================================================================
+COMO GERAR O ARQUIVO .APK GRATUITAMENTE NO SEU GITHUB (PASSO A PASSO):
+=============================================================================
+Como o seu repositório no GitHub é público (plano Free tem build ilimitado!),
+incluímos o arquivo `.github/workflows/build-apk.yml` que compila o `.apk`
+automaticamente nos servidores do GitHub sem você precisar instalar nada no PC:
+
+1. Extraia o conteúdo deste ZIP e envie TODOS os arquivos (incluindo a pasta
+   oculta `.github`) para o seu repositório público no GitHub.
+   (Dica: se enviar pelo navegador no GitHub, use "Add file > Upload files" e
+   arraste todos os arquivos e pastas de uma vez, ou envie via Git).
+2. No GitHub, abra a aba "Actions" do seu repositório.
+3. Você verá o fluxo "Gerar APK Android (Mindspace v2)" rodando (leva ~3 min).
+4. Assim que ficar verde (✔):
+   - Vá na aba "Releases" (na lateral direita do seu repositório) e baixe o
+     arquivo `app-debug.apk` (ou entre no Action concluído e baixe em "Artifacts").
+5. Transfira o `.apk` para o seu Android, toque para instalar (permita fontes
+   desconhecidas se solicitado) e pronto!
+
+DICA: Se também ativar o GitHub Pages (Settings > Pages > Branch main), o mesmo
+repositório continua funcionando online no navegador e como PWA!

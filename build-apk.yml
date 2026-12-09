@@ -1,0 +1,65 @@
+name: Gerar APK Android (Mindspace v2)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Instalar Capacitor e preparar projeto Android
+        run: |
+          mkdir -p www/icons
+          cp -f index.html manifest.webmanifest sw.js www/
+          cp -f icons/* www/icons/
+          npm install
+          npx cap add android
+
+      - name: Configurar Compartilhar para Salvar no AndroidManifest e MainActivity
+        run: python3 patch_android.py
+
+      - name: Compilar APK instalável (Debug)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Enviar APK para Artefatos do Action
+        uses: actions/upload-artifact@v4
+        with:
+          name: mindspace-v2-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publicar Release no GitHub com o .APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0-${{ github.run_number }}
+          name: Mindspace v2.0 (APK #${{ github.run_number }})
+          body: |
+            Nova versão do **Mindspace v2.0** compilada automaticamente!
+            - ☁️ Sincronização em Nuvem (GitHub Gist) + Backup JSON
+            - ▦ Modo Moodboard (layout visual estilo Pinterest)
+            - ⤢ Cartões expansíveis com player embutido
+            - 📲 Compartilhar do Android direto para o Mindspace
+            - 🖼️ Thumbnail automática ao colar links (YouTube, Pinterest, sites)
+            - 🧭 Descoberta de inspirações e conhecimento (YouTube & Pinterest)
+          files: android/app/build/outputs/apk/debug/app-debug.apk

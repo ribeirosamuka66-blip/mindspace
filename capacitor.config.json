@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.mindspace.app",
+  "appName": "Mindspace",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
